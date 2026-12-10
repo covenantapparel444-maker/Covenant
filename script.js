@@ -6,7 +6,10 @@ document.querySelectorAll('.link').forEach(link => {
   });
 });
 
-// Mostrar el contenido después de la intro
-setTimeout(() => {
-  document.querySelector('.container').classList.remove('hidden');
-}, 2200);
+// Quitar la intro cuando termina, para que no tape los clics
+const intro = document.getElementById('intro');
+if (intro) {
+  intro.addEventListener('animationend', e => {
+    if (e.animationName === 'fadeOut') intro.remove();
+  });
+}
