@@ -1,3 +1,18 @@
+/* ------------------ MARCA ------------------
+   SAKRAM: Metal Mania para el logotipo, Inter para todo lo demás,
+   Mrs Saint Delafield solo como firma. Negro, Blanco Óptico y cromo. */
+
+:root {
+  --negro: #000;
+  --blanco: #F4F4F2;   /* Blanco Óptico */
+  --gris: #8C8C8C;
+  --linea: #2c2c2c;
+
+  --gotica: 'Metal Mania', Georgia, serif;
+  --texto: 'Inter', system-ui, sans-serif;
+  --firma: 'Mrs Saint Delafield', cursive;
+}
+
 /* ------------------ RESET ------------------ */
 
 * {
@@ -9,53 +24,58 @@
 /* ------------------ BODY ------------------ */
 
 body {
-  background: #000;
-  color: #fff;
-  font-family: 'Inter', sans-serif;
-
-  /* permitir scroll en móvil */
+  background: var(--negro);
+  color: var(--blanco);
+  font-family: var(--texto);
   min-height: 100vh;
   overflow-x: hidden;
-  overflow-y: auto;
-
-  /* sin flex para que no bloquee scroll */
-  display: block;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* ------------------ INTRO ANIMATION ------------------ */
+/* ------------------ INTRO ------------------ */
 
 #intro {
   position: fixed;
   inset: 0;
-  background: #000;
+  background: var(--negro);
   display: flex;
   justify-content: center;
   align-items: center;
-  animation: fadeOut 1.2s ease 2.2s forwards;
+  animation: fadeOut 1.2s ease 2.4s forwards;
   z-index: 10;
 }
 
 .intro-content {
   text-align: center;
-  animation: introFade 1.6s ease;
 }
 
-.intro-logo {
-  width: 160px;
+.intro-emblem {
+  width: 150px;
   opacity: 0;
   animation: logoPop 1.4s ease forwards;
 }
 
-.intro-text {
-  margin-top: 20px;
-  font-size: 1rem;
+.intro-logo {
+  font-family: var(--gotica);
+  font-size: 3.4rem;
+  line-height: 1;
+  margin-top: 18px;
   opacity: 0;
-  letter-spacing: 2px;
-  animation: textFade 1.6s ease 0.6s forwards;
+  animation: textFade 1.4s ease 0.4s forwards;
+}
+
+.intro-text {
+  margin-top: 16px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.42em;
+  padding-left: 0.42em;
+  opacity: 0;
+  animation: textFade 1.6s ease 0.8s forwards;
 }
 
 @keyframes logoPop {
-  0% { opacity: 0; transform: scale(0.8); }
+  0% { opacity: 0; transform: scale(0.85); }
   100% { opacity: 1; transform: scale(1); }
 }
 
@@ -68,18 +88,16 @@ body {
   to { opacity: 0; visibility: hidden; }
 }
 
-/* ------------------ MAIN CONTENT ------------------ */
+/* ------------------ CONTENIDO ------------------ */
 
 .container {
   text-align: center;
   width: 90%;
   max-width: 480px;
-
-  /* margen natural para permitir scroll */
-  margin: 20px auto 20px;
-
+  margin: 0 auto;
+  padding: 48px 0 32px;
   opacity: 0;
-  animation: reveal 1.5s ease 2.5s forwards;
+  animation: reveal 1.5s ease 2.7s forwards;
 }
 
 @keyframes reveal {
@@ -87,24 +105,34 @@ body {
   to { opacity: 1; transform: translateY(0); }
 }
 
-.main-logo {
-  width: 130px;
-  margin-bottom: 22px;
+.main-emblem {
+  width: 120px;
+  margin-bottom: 18px;
 }
 
-.title {
-  font-family: 'Archivo Black', sans-serif;
-  font-size: 1.8rem;
-  letter-spacing: 3px;
-  margin-bottom: 10px;
+.logo {
+  font-family: var(--gotica);
+  font-weight: 400;
+  font-size: clamp(3.6rem, 16vw, 5rem);
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+  margin-bottom: 14px;
   animation: float 4s ease-in-out infinite;
 }
 
-.slogan {
-  margin-bottom: 40px;
-  font-size: 0.80rem;
-  letter-spacing: 2px;
-  color: #ccc;
+.promise {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.42em;
+  padding-left: 0.42em;   /* compensa el espaciado para que quede centrado */
+}
+
+.signature {
+  font-family: var(--firma);
+  font-size: 2rem;
+  line-height: 1.2;
+  color: #d9d9d7;
+  margin: 10px 0 38px;
 }
 
 /* ------------------ LINKS ------------------ */
@@ -112,55 +140,81 @@ body {
 .links {
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  margin-bottom: 40px;
+  gap: 14px;
+  margin-bottom: 38px;
 }
 
 .link {
-  font-size: 1.1rem;
-  padding: 14px 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  padding: 16px 0 16px 0.3em;
   text-decoration: none;
-  color: white;
-  border: 1px solid #333;
-  border-radius: 6px;
-  transition: 0.3s ease;
-  backdrop-filter: blur(4px);
+  color: var(--blanco);
+  border: 1px solid var(--linea);
+  border-radius: 2px;
+  transition: border-color 0.3s ease, background 0.3s ease, letter-spacing 0.3s ease;
 }
 
-.link:hover {
-  border-color: white;
-  letter-spacing: 1px;
+.link:hover,
+.link:focus-visible {
+  border-color: var(--blanco);
+  background: #0d0d0d;
+  letter-spacing: 0.36em;
+  outline: none;
 }
 
-/* ------------------ SOCIAL ICONS ------------------ */
+.link.clicked {
+  background: var(--blanco);
+  color: var(--negro);
+}
+
+/* ------------------ REDES ------------------ */
 
 .social {
   display: flex;
   justify-content: center;
   gap: 26px;
-  margin-top: 20px;
 }
 
 .social-icon img {
-  width: 26px;      /* tamaño uniforme */
-  height: 26px;     /* fuerza proporción exacta */
+  width: 24px;
+  height: 24px;
   opacity: 0.7;
   transition: 0.3s ease;
-
-  /* asegura que no se deformen */
   object-fit: contain;
   display: block;
 }
 
-.social-icon img:hover {
+.social-icon:hover img,
+.social-icon:focus-visible img {
   transform: scale(1.15);
   opacity: 1;
 }
 
-/* ------------------ FLOAT EFFECT ------------------ */
+/* ------------------ SELLO ------------------ */
+
+/* SKRM© en Inter, mayúsculas pequeñas, espaciado +20% */
+.seal {
+  margin-top: 44px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  padding-left: 0.2em;
+  color: var(--gris);
+}
+
+/* ------------------ FLOTAR ------------------ */
 
 @keyframes float {
-  0%, 100% { transform: translateY(0px); }
+  0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-5px); }
 }
 
+/* ------------------ MOVIMIENTO REDUCIDO ------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  #intro { display: none; }
+  .container { opacity: 1; animation: none; }
+  .logo { animation: none; }
+}
